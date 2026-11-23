@@ -19,7 +19,7 @@ Use it as a username lookup, username checker, Sherlock alternative or WhatsMyNa
 
 ## What does it do?
 
-It runs [Maigret](https://github.com/soxoj/maigret), the open-source username OSINT tool (38,000+ GitHub stars), on Apify. For each username you type, Maigret checks the sites in its database, 5,178 of them in Maigret 0.6.6 once the sites Maigret itself marks as broken are left out, and keeps the ones where an account with that username exists.
+It runs [Maigret](https://github.com/soxoj/maigret), the open-source username OSINT tool (38,000+ GitHub stars), on Apify. For each username you type, Maigret checks the sites in its database and keeps the ones where an account with that username exists. Each run downloads the newest database from Maigret's GitHub, as the maigret command does by default: 9,516 sites on 2026-11-19 once the sites Maigret itself marks as broken are left out. Maigret's maintainers fix sites there every day, including sites that report a profile for any username, so those fixes reach every run the day they land.
 
 - **One row per account found**: site, profile link, site type (75 types, such as social, forum, coding and dating) and the site's country.
 - **Profile details** read from the page wherever Maigret has an extractor for the site: name, bio, location, followers, join date, photo, links, account IDs. On 2026-09-29 that was 41% of the accounts found for soxoj and 28% for torvalds.
@@ -32,7 +32,7 @@ Many username search actors on the Store run Sherlock (about 400 sites) and repo
 
 | Actor | Tool it runs | Sites, as its title states | What you pay for |
 |---|---|---|---|
-| **This actor** | **Maigret 0.6.6** | **5,178 (counted in the bundled database)** | **each profile found** |
+| **This actor** | **Maigret 0.6.6** | **9,516 (Maigret's live database, counted 2026-11-19)** | **each profile found** |
 | misceres/sherlock | Sherlock | not stated | Apify platform usage |
 | tri_angle/social-media-finder | own | 13 platforms (in its description) | start + each result |
 | ntriqpro/maigret-actor | Maigret | 3000+ | run + each profile |
@@ -68,7 +68,7 @@ Pay per event: **$0.015 per profile found** ($15 per 1,000). No start fee, no mo
 |---|---|---|
 | The example input: soxoj on the top 500 sites, with its linked usernames | 40 | $0.60 |
 | torvalds on the top 100 sites | 43 | $0.645 |
-| soxoj on all 5,178 sites, linked names off | 67 | $1.005 |
+| soxoj on all sites (5,178 that day), linked names off | 67 | $1.005 |
 | A username found nowhere | 0 | $0.00 |
 
 A common username belongs to many people, so it matches many sites: torvalds matched 116 of the top 509, and most of them are not Linus Torvalds. Set Number of sites, pick site types, or set a spending limit on the run for a hard cap: the actor saves the most popular sites' profiles first, stops cleanly at the limit, and every row you paid for is kept. Apify's free plan includes $5 of monthly credit, which covers about 330 profiles. A limit too low to pay for even one profile ($0.015) ends the run at once as a successful run with nothing searched or charged, and the message gives the limit and the way out.
@@ -95,7 +95,7 @@ Price for one username with 30 accounts found, from each actor's list price on t
 | khadinakbar/username-osint-scraper | $0.04 per username |
 | crawlerbros/sherlock-scraper | $0.035 |
 
-Where others are cheaper: the Sherlock and presence-only actors (datacach, crawlerbros, khadinakbar, automation-lab, tri_angle) cost a few cents a username, but they check fewer sites and read no profile details. On Apify's Silver plan and above, ntriqpro's Maigret and socialscan actors are cheaper per profile ($0.013 to $0.0104), and so are lofomachines/watson and crawlerbros/social-media-finder on paid plans. This actor is cheaper than the other Maigret actors on the free and Starter plans, has no run fee, and checks all 5,178 sites.
+Where others are cheaper: the Sherlock and presence-only actors (datacach, crawlerbros, khadinakbar, automation-lab, tri_angle) cost a few cents a username, but they check fewer sites and read no profile details. On Apify's Silver plan and above, ntriqpro's Maigret and socialscan actors are cheaper per profile ($0.013 to $0.0104), and so are lofomachines/watson and crawlerbros/social-media-finder on paid plans. This actor is cheaper than the other Maigret actors on the free and Starter plans, has no run fee, and checks Maigret's whole live database (9,516 sites on 2026-11-19).
 
 ## Which inputs does it take?
 
@@ -104,7 +104,7 @@ Only the usernames are required. Everything else has a working default: leave Nu
 | Field | Default | What it does |
 |---|---|---|
 | Usernames to search (`usernames`) | required | One username per line. Accepts @handles, several usernames split by commas, and profile links such as https://github.com/soxoj (the username is read from the link). |
-| Number of sites (`maxSites`) | empty: all 5,178 | How many sites to check, most popular first. The form starts at 500, about a minute per username. |
+| Number of sites (`maxSites`) | empty: all (9,516 on 2026-11-19) | How many sites to check, most popular first. The form starts at 500, about a minute per username. |
 | Site types or countries (`tags`) | every site | Only sites with any of these tags: social, forum, gaming, coding, dating, crypto, finance, music, shopping and 66 more, or countries (India, us, de). Adult and dating sites are always part of a scan without tags. A tag no site has is left out with a note, and the scan goes on as wide as it would be without it. |
 | Follow linked names (`recursive`) | on | Also search the usernames found on the profiles, up to 3 per run, billed like the ones you typed. |
 | Read profile details (`details`) | on | Read name, bio, location, followers, join date, photo, links and account IDs from each profile page. Needed for linked names. |
@@ -166,7 +166,7 @@ The two dataset views are Profiles found (who the accounts belong to) and Links 
 Measured on Apify on 2026-09-29 (build 1.0.3) with the default settings (2 GB of memory, 30 s per site, 100 sites at once):
 
 - **500 most popular sites** (509 with Maigret's mirror sites): about 40 seconds per username. The example input, with its linked usernames, took 96 seconds.
-- **All 5,178 sites**: 4 minutes (241 s) for soxoj; 2.7 minutes with 4 GB. About 620 sites did not answer within the 30-second limit.
+- **All sites**: 4 minutes (241 s) for soxoj on the 5,178 sites of that day; 2.7 minutes with 4 GB. About 620 sites did not answer within the 30-second limit. On Maigret's database of 2026-11-19, 9,516 sites took 7.7 minutes (461 s) for one username, and about 1,120 did not answer.
 - **Linked usernames** are searched one after another, each as long as a typed username.
 - Peak memory 250 to 271 MB. Apify gives CPU in proportion to memory: 2 GB found the same accounts as 4 GB (67 against 69 on all sites, 41 against 40 on 500) for less compute, so 2 GB is the default and 4 GB in the run options only buys speed.
 
@@ -176,11 +176,11 @@ The run stops scanning 45 seconds before its time limit and keeps every site alr
 
 ### Is this an alternative to Sherlock, WhatsMyName or the other Maigret actors?
 
-Yes. It answers the same question, which accounts use this username, from Maigret's database of 5,178 working sites, which is larger than Sherlock's, and it adds the profile details and linked usernames Maigret reads. Against the other Maigret actors on the Store it has no run fee, reads pasted profile links, and costs less on the free and Starter plans.
+Yes. It answers the same question, which accounts use this username, from Maigret's database of 9,516 working sites (2026-11-19), which is larger than Sherlock's, and it adds the profile details and linked usernames Maigret reads. Against the other Maigret actors on the Store it has no run fee, reads pasted profile links, and costs less on the free and Starter plans.
 
 ### Is it the same Maigret as the open-source tool?
 
-Yes: soxoj/maigret 0.6.6 from PyPI, run as a Python library with its bundled site database (5,897 sites, of which Maigret marks 694 as disabled and this actor skips, and 25 search other kinds of IDs). The Number of sites field is Maigret's `--top-sites`, Site types is `--tags`, and the other fields match `--no-recursion`, `--no-extracting`, `--timeout` and `--retries`.
+Yes: soxoj/maigret 0.6.6 from PyPI, run as a Python library. The site database is the newest one on Maigret's GitHub, which Maigret's own auto-update downloads at the start of each run, as the maigret command does (10,297 sites on 2026-11-19, of which Maigret marks 756 as disabled and this actor skips, and 25 search other kinds of IDs). If that download fails, the run uses the database bundled with the package. The Number of sites field is Maigret's `--top-sites`, Site types is `--tags`, and the other fields match `--no-recursion`, `--no-extracting`, `--timeout` and `--retries`.
 
 ### Does the person get a notification?
 
@@ -192,7 +192,7 @@ Because different people use it. torvalds matched 116 of the top 509 sites, amon
 
 ### Why could some sites not be checked?
 
-Some sites block cloud servers, sit behind Cloudflare, limit requests or answer slower than the time limit. On Apify on 2026-09-29 about 100 of the top 509 sites, and about 620 of all 5,178, could not be checked. The OUTPUT record counts them for every username (`sitesWithErrors`). Raise Wait per site or Retries per site to get more of them.
+Some sites block cloud servers, sit behind Cloudflare, limit requests or answer slower than the time limit. On Apify on 2026-11-19 about 120 of the top 509 sites, and about 1,120 of all 9,516, could not be checked. The OUTPUT record counts them for every username (`sitesWithErrors`). Raise Wait per site or Retries per site to get more of them.
 
 ### Can I search only some kinds of sites or countries?
 
@@ -212,7 +212,7 @@ Put one username per line, or paste a comma-separated list on one line. Each is 
 
 ### How accurate are the results?
 
-Maigret decides from each site's page patterns whether an account exists, and marks the sites whose patterns broke as disabled (this actor skips all 694 of them). For a rare username most matches belong to the same person; for a common one many belong to different people with the same handle. Check the name, bio, photo and profile link before you rely on a match. The details come straight from the profile page.
+Maigret decides from each site's page patterns whether an account exists, and marks the sites whose patterns broke as disabled (this actor skips all of them: 756 on 2026-11-19). Some sites answer as if any username exists; Maigret's maintainers fix them as they find them, and each run gets their fixes the day they land. On 2026-11-19 a random, unused username matched 0 of the top 509 sites (3 before the update) and 5 of all 9,516. For a rare username most matches belong to the same person; for a common one many belong to different people with the same handle. Check the name, bio, photo and profile link before you rely on a match. The details come straight from the profile page.
 
 ### Can I try it for free?
 
@@ -238,7 +238,7 @@ For lawful investigation of public information: your own accounts, your brand, f
 
 - Usernames only. Maigret's other ID types (Yandex, VK, Google GAIA IDs) are not offered.
 - 11 sites in Maigret answer with a search page instead of a profile (StackOverflow and Google Scholar among them). Those matches are left out and not charged; the OUTPUT record counts them (`searchPageMatches`).
-- Maigret's checks follow each site's page patterns. A site that changes its pages can give a wrong match until Maigret updates its database.
+- Maigret's checks follow each site's page patterns. A site that changes its pages can give a wrong match until Maigret's maintainers update the database, which every run downloads fresh.
 - Profile details exist only where the site shows them and Maigret has an extractor for it: 28% to 41% of the accounts found in the tests above.
 - Up to 3 linked usernames per run, searched after the ones you typed.
 - No proxy option in version 1.0: sites that block cloud servers are counted as could-not-check.
@@ -301,4 +301,4 @@ If you need a field, a filter or an output format this actor does not have, the 
 
 ## Last updated
 
-2026-09-29 (version 1.0)
+2026-11-19 (version 1.0): Maigret's live site database

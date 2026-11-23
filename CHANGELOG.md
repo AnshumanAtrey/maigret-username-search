@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-19
+
+- Each run loads Maigret's site database the way the maigret command does by default: Maigret's own auto-update
+  downloads the newest database from Maigret's GitHub (SHA-256 checked), and the copy bundled with the package is the
+  fallback. The bundled copy dated from 2026-09-17; on 2026-11-19 the live one has 9,516 working username sites
+  instead of 5,178, and fixes the three sites that reported a profile for a random username on the top 500
+  (ChaturBate, FilmWeb, Fredmiranda, which users were charged for).
+- A full name such as "Lisa Vor" is searched as its joined handle (lisavor) instead of failing the run.
+
 ## 2026-11-14
 
 - A run given no username (a blank row, which Apify's input check lets through) no longer fails with "Enter at least
