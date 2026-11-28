@@ -1,0 +1,21 @@
+{
+  "name": "maigret-username-search",
+  "version": "1.0.0",
+  "description": "Search any username on 5,000+ websites and social networks. Get profile links, real names, bios, follower counts and linked handles. No login needed.",
+  "mcpServers": {
+    "maigret-username-search": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/maigret-username-search",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}
