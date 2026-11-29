@@ -1,0 +1,13 @@
+{
+  "name": "maigret-username-search",
+  "displayName": "Username Search & OSINT - Maigret Profile Finder, 5,000+ Sites",
+  "description": "Search any username on 5,000+ websites and social networks. Get profile links, real names, bios, follower counts and linked handles. No login needed.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/maigret-username-search",
+  "repository": "https://github.com/AnshumanAtrey/maigret-username-search",
+  "license": "MIT"
+}

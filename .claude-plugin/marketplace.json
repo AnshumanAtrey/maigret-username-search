@@ -1,0 +1,14 @@
+{
+  "name": "maigret-username-search",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "maigret-username-search",
+      "source": "./",
+      "description": "Search any username on 5,000+ websites and social networks. Get profile links, real names, bios, follower counts and linked handles. No login needed."
+    }
+  ]
+}

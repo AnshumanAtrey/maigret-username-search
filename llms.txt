@@ -8,10 +8,27 @@ An Apify actor that runs Maigret (soxoj/maigret 0.6.6, MIT, 38,000+ GitHub stars
 
 ## Use it from an AI assistant
 
-- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Username%20Search%20%26%20OSINT&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fmaigret-username-search (click Continue, sign in to Apify, Allow).
-- Claude Code: claude mcp add --transport http maigret-username-search "https://mcp.apify.com?tools=anshumanatrey/maigret-username-search", then /mcp to sign in to Apify.
+1. A free Apify account ($5 of free usage every month, no card): https://apify.com/anshumanatrey/maigret-username-search?fpr=free-access (referral link)
+2. Connect it, signed in with that same account:
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Username%20Search%20%26%20OSINT&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fmaigret-username-search (or Customize > Connectors > Add > Add custom connector > paste the MCP URL).
+- The whole OSINT kit (Holehe, Maigret, GHunt, PhoneInfoga, UPI ID OSINT, theHarvester) as one connector: https://mcp.apify.com?tools=anshumanatrey/holehe-email-osint,anshumanatrey/maigret-username-search,anshumanatrey/ghunt-email-osint,anshumanatrey/phoneinfoga-phone-osint,anshumanatrey/upi-id-osint,anshumanatrey/theharvester-osint (Claude: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=OSINT%20Kit&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fholehe-email-osint%2Canshumanatrey%2Fmaigret-username-search%2Canshumanatrey%2Fghunt-email-osint%2Canshumanatrey%2Fphoneinfoga-phone-osint%2Canshumanatrey%2Fupi-id-osint%2Canshumanatrey%2Ftheharvester-osint)
+- Cursor: https://cursor.com/en/install-mcp?name=maigret-username-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9tYWlncmV0LXVzZXJuYW1lLXNlYXJjaCJ9
+- LM Studio: https://lmstudio.ai/install-mcp?name=maigret-username-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9tYWlncmV0LXVzZXJuYW1lLXNlYXJjaCJ9
+- Kiro: https://kiro.dev/launch/mcp/add?name=maigret-username-search&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fmaigret-username-search%22%7D
+- Claude Code: /plugin install maigret-username-search --marketplace AnshumanAtrey/maigret-username-search (the tool plus a skill with the plan), or claude mcp add --transport http maigret-username-search "https://mcp.apify.com?tools=anshumanatrey/maigret-username-search"; then /mcp to sign in.
 - Codex: codex mcp add maigret-username-search --url "https://mcp.apify.com?tools=anshumanatrey/maigret-username-search", then codex mcp login maigret-username-search.
+- VS Code: code --add-mcp '{"name":"maigret-username-search","type":"http","url":"https://mcp.apify.com?tools=anshumanatrey/maigret-username-search"}'
+- Gemini CLI: gemini extensions install https://github.com/AnshumanAtrey/maigret-username-search
+- ChatGPT: Plugins > Add > Add custom MCP server > paste the MCP URL, OAuth > tick "I understand" > Create as a plugin > sign in to Apify (a work account may need its admin to allow custom servers).
+- Perplexity: Computer > Plugins > Add custom > Import plugin from GitHub > paste https://github.com/AnshumanAtrey/maigret-username-search > sign in to Apify.
 - Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/maigret-username-search, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+- Apify AI or Apify's MCP server: ask for anshumanatrey/maigret-username-search by its ID.
+3. A prompt that works:
+
+   Find every account that uses a username with Maigret Username Search (anshumanatrey/maigret-username-search).
+   1. Ask me for the usernames, and confirm the list.
+   2. Run ONE search with all the usernames together, on all sites. No test runs, no repeats.
+   3. Fetch every account the run returns, not just the first page, and show them all: I pay for each one. Group by username, then by site type, with the profile link and what the profile shows (name, bio, location, links).
 
 ## Inputs (plain name, then the JSON key)
 
@@ -111,7 +128,7 @@ Anshuman Atrey (@AnshumanAtrey), purple-team security researcher, 5x hackathon w
 
 ## Documentation
 
-- Apify Store: https://apify.com/anshumanatrey/maigret-username-search
+- Apify Store: https://apify.com/anshumanatrey/maigret-username-search?fpr=free-access
 - GitHub repo: https://github.com/AnshumanAtrey/maigret-username-search
 - Maigret (upstream): https://github.com/soxoj/maigret
 
