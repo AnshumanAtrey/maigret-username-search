@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08
+
+- Maigret 0.6.7, the current release. Since late November Maigret's newest site database used patterns that 0.6.6
+  could not read, so every run fell back to the database bundled with 0.6.6, and a made-up username came back with
+  4 profiles that do not exist (ChaturBate, Polymarket, FilmWeb, Ani World), each charged. With 0.6.7 the newest
+  database loads again, as it does in the maigret command.
+
 ## 2026-11-19
 
 - Each run loads Maigret's site database the way the maigret command does by default: Maigret's own auto-update
